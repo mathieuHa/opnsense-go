@@ -173,6 +173,36 @@ resources:
       - name: Lock
         type: string
         key: lock
+      - name: Enable
+        type: string
+        key: enable
+      - name: Type4
+        type: SelectedMap
+        key: type4
+      - name: IPAddr
+        type: string
+        key: ipaddr
+      - name: Gateway
+        type: SelectedMap
+        key: gateway
+      - name: Type6
+        type: SelectedMap
+        key: type6
+      - name: IPAddrV6
+        type: string
+        key: ipaddrv6
+      - name: GatewayV6
+        type: SelectedMap
+        key: gatewayv6
+      - name: Track6Interface
+        type: SelectedMap
+        key: track6-interface
+      - name: BlockPriv
+        type: string
+        key: blockpriv
+      - name: BlockBogons
+        type: string
+        key: blockbogons
       - name: Identifier
         type: string
         key: identifier

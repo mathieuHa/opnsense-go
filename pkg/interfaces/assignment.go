@@ -20,10 +20,20 @@ var AssignmentOpts = api.ReqOpts{
 // Data structs
 
 type Assignment struct {
-	Device      api.SelectedMap `json:"if"`
-	Description string          `json:"descr"`
-	Lock        string          `json:"lock"`
-	Identifier  string          `json:"identifier,omitempty"`
+	Device          api.SelectedMap `json:"if"`
+	Description     string          `json:"descr"`
+	Lock            string          `json:"lock"`
+	Enable          string          `json:"enable"`
+	Type4           api.SelectedMap `json:"type4"`
+	IPAddr          string          `json:"ipaddr"`
+	Gateway         api.SelectedMap `json:"gateway"`
+	Type6           api.SelectedMap `json:"type6"`
+	IPAddrV6        string          `json:"ipaddrv6"`
+	GatewayV6       api.SelectedMap `json:"gatewayv6"`
+	Track6Interface api.SelectedMap `json:"track6-interface"`
+	BlockPriv       string          `json:"blockpriv"`
+	BlockBogons     string          `json:"blockbogons"`
+	Identifier      string          `json:"identifier,omitempty"`
 }
 
 // CRUD operations
