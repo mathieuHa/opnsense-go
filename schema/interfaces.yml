@@ -173,47 +173,36 @@ resources:
       - name: Lock
         type: string
         key: lock
-      # OPNsense only overwrites the posted keys: empty IP fields are not sent, so an update that leaves them empty keeps the current values
       - name: Enable
         type: string
         key: enable
-        omitEmpty: true
       - name: Type4
         type: SelectedMap
         key: type4
-        omitEmpty: true
       - name: IPAddr
         type: string
         key: ipaddr
-        omitEmpty: true
       - name: Gateway
         type: SelectedMap
         key: gateway
-        omitEmpty: true
       - name: Type6
         type: SelectedMap
         key: type6
-        omitEmpty: true
       - name: IPAddrV6
         type: string
         key: ipaddrv6
-        omitEmpty: true
       - name: GatewayV6
         type: SelectedMap
         key: gatewayv6
-        omitEmpty: true
       - name: Track6Interface
         type: SelectedMap
         key: track6-interface
-        omitEmpty: true
       - name: BlockPriv
         type: string
         key: blockpriv
-        omitEmpty: true
       - name: BlockBogons
         type: string
         key: blockbogons
-        omitEmpty: true
       - name: Identifier
         type: string
         key: identifier

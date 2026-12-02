@@ -23,16 +23,16 @@ type Assignment struct {
 	Device          api.SelectedMap `json:"if"`
 	Description     string          `json:"descr"`
 	Lock            string          `json:"lock"`
-	Enable          string          `json:"enable,omitempty"`
-	Type4           api.SelectedMap `json:"type4,omitempty"`
-	IPAddr          string          `json:"ipaddr,omitempty"`
-	Gateway         api.SelectedMap `json:"gateway,omitempty"`
-	Type6           api.SelectedMap `json:"type6,omitempty"`
-	IPAddrV6        string          `json:"ipaddrv6,omitempty"`
-	GatewayV6       api.SelectedMap `json:"gatewayv6,omitempty"`
-	Track6Interface api.SelectedMap `json:"track6-interface,omitempty"`
-	BlockPriv       string          `json:"blockpriv,omitempty"`
-	BlockBogons     string          `json:"blockbogons,omitempty"`
+	Enable          string          `json:"enable"`
+	Type4           api.SelectedMap `json:"type4"`
+	IPAddr          string          `json:"ipaddr"`
+	Gateway         api.SelectedMap `json:"gateway"`
+	Type6           api.SelectedMap `json:"type6"`
+	IPAddrV6        string          `json:"ipaddrv6"`
+	GatewayV6       api.SelectedMap `json:"gatewayv6"`
+	Track6Interface api.SelectedMap `json:"track6-interface"`
+	BlockPriv       string          `json:"blockpriv"`
+	BlockBogons     string          `json:"blockbogons"`
 	Identifier      string          `json:"identifier,omitempty"`
 }
 
