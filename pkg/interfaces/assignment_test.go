@@ -34,6 +34,14 @@ func TestAssignment(t *testing.T) {
 		t.Fatalf("Failed to add loopback: %v", err)
 	}
 	t.Logf("Added loopback with key: %s", loopbackKey)
+	// Cleanups run in reverse order: the assignment is deleted before its loopback, even if the test fails or is skipped midway
+	t.Cleanup(func() {
+		if err := controller.DeleteLoopback(ctx, loopbackKey); err != nil {
+			t.Errorf("Failed to delete loopback: %v", err)
+			return
+		}
+		t.Logf("Deleted loopback with key: %s", loopbackKey)
+	})
 
 	loopback, err := controller.GetLoopback(ctx, loopbackKey)
 	if err != nil {
@@ -72,12 +80,23 @@ func TestAssignment(t *testing.T) {
 		t.Fatalf("No assignment found for device %s", device)
 	}
 	t.Logf("Added assignment with key: %s", key)
+	t.Cleanup(func() {
+		if err := controller.DeleteAssignment(ctx, key); err != nil {
+			t.Errorf("Failed to delete assignment: %v", err)
+			return
+		}
+		t.Logf("Deleted assignment with key: %s", key)
+	})
 
 	retrievedAssignment, err := controller.GetAssignment(ctx, key)
 	if err != nil {
 		t.Fatalf("Failed to get assignment: %v", err)
 	}
 	t.Logf("Retrieved assignment: %+v", retrievedAssignment)
+	// Before OPNsense 26.7.6 the assignment API only knows if, descr and lock: the IP configuration fields are ignored and come back empty
+	if retrievedAssignment.Enable == "" {
+		t.Skip("assignment IP configuration fields require OPNsense 26.7.6 or later")
+	}
 	if retrievedAssignment.Device != assignment.Device {
 		t.Errorf("Retrieved assignment device does not match: got %s, want %s", retrievedAssignment.Device, assignment.Device)
 	}
@@ -133,17 +152,4 @@ func TestAssignment(t *testing.T) {
 	if clearedAssignment.Type4 != "" || clearedAssignment.IPAddr != "" {
 		t.Errorf("Cleared assignment still has an IPv4 configuration: got %s %s", clearedAssignment.Type4, clearedAssignment.IPAddr)
 	}
-
-	// Clean up the assignment and the loopback after the test
-	err = controller.DeleteAssignment(ctx, key)
-	if err != nil {
-		t.Fatalf("Failed to delete assignment: %v", err)
-	}
-	t.Logf("Deleted assignment with key: %s", key)
-
-	err = controller.DeleteLoopback(ctx, loopbackKey)
-	if err != nil {
-		t.Fatalf("Failed to delete loopback: %v", err)
-	}
-	t.Logf("Deleted loopback with key: %s", loopbackKey)
 }
