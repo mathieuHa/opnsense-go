@@ -1,5 +1,6 @@
 ---
 name: captiveportal
+clientName: CaptivePortal
 reconfigureEndpoint: "/captiveportal/service/reconfigure"
 resources:
   - name: Zone

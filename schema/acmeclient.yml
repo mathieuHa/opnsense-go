@@ -1,5 +1,6 @@
 ---
 name: acmeclient
+clientName: AcmeClient
 reconfigureEndpoint: "/acmeclient/service/reconfigure"
 resources:
   - name: Account

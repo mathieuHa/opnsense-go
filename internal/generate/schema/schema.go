@@ -103,6 +103,7 @@ type RPCCallData struct {
 
 type ControllerData struct {
 	Name                string         `yaml:"name"`
+	ClientName          string         `yaml:"clientName"`
 	ReconfigureEndpoint string         `yaml:"reconfigureEndpoint"`
 	Resources           []ResourceData `yaml:"resources"`
 	RPC                 []RPCData      `yaml:"rpc"`
@@ -144,13 +145,38 @@ func GetController(name string) *ControllerData {
 	return newController(p)
 }
 
+type ClientEntry struct {
+	Package string
+	Method  string
+}
+
+func GetClientEntries() []ClientEntry {
+	var entries []ClientEntry
+	for _, c := range controllers() {
+		method := c.ClientName
+		if method == "" {
+			method = strings.ToUpper(c.Name[:1]) + c.Name[1:]
+		}
+		entries = append(entries, ClientEntry{Package: c.Name, Method: method})
+	}
+	return entries
+}
+
 func GetControllerNames() []string {
+	var controllerNames []string
+	for _, c := range controllers() {
+		controllerNames = append(controllerNames, c.Name)
+	}
+	return controllerNames
+}
+
+func controllers() []*ControllerData {
 	files, err := os.ReadDir(relativePathToSchema)
 	if err != nil {
 		panic(err)
 	}
 
-	var controllerNames []string
+	var result []*ControllerData
 	for _, file := range files {
 		// Skip directories and non-YAML entries (.DS_Store, README.md,
 		// editor swap files, etc.). Without this guard, a single stray
@@ -163,13 +189,9 @@ func GetControllerNames() []string {
 		if !strings.HasSuffix(name, ".yml") && !strings.HasSuffix(name, ".yaml") {
 			continue
 		}
-		controllerNames = append(
-			controllerNames,
-			// Get load controller name from schema file
-			newController(fmt.Sprintf("%s/%s", relativePathToSchema, name)).Name,
-		)
+		result = append(result, newController(fmt.Sprintf("%s/%s", relativePathToSchema, name)))
 	}
-	return controllerNames
+	return result
 }
 
 var relativePathToSchema = "../../schema"

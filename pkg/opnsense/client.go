@@ -47,34 +47,31 @@ import (
 
 // Client defines a client interface for the Proxmox Virtual Environment API.
 type Client interface {
+	AcmeClient() *acmeclient.Controller
 	Auth() *auth.Controller
 	Bind() *bind.Controller
+	Caddy() *caddy.Controller
+	CaptivePortal() *captiveportal.Controller
+	Chrony() *chrony.Controller
 	Core() *core.Controller
 	Cron() *cron.Controller
+	CrowdSec() *crowdsec.Controller
 	Dhcrelay() *dhcrelay.Controller
 	Diagnostics() *diagnostics.Controller
 	Dnsmasq() *dnsmasq.Controller
 	Dyndns() *dyndns.Controller
 	Firewall() *firewall.Controller
-	Hasync() *hasync.Controller
-	Nginx() *nginx.Controller
-	Telegraf() *telegraf.Controller
-	Zerotier() *zerotier.Controller
-	Nut() *nut.Controller
-	CrowdSec() *crowdsec.Controller
 	HAProxy() *haproxy.Controller
-	AcmeClient() *acmeclient.Controller
-	Caddy() *caddy.Controller
-	Tailscale() *tailscale.Controller
-	Chrony() *chrony.Controller
-	NodeExporter() *nodeexporter.Controller
+	Hasync() *hasync.Controller
 	Hostdiscovery() *hostdiscovery.Controller
-	CaptivePortal() *captiveportal.Controller
 	Ids() *ids.Controller
 	Interfaces() *interfaces.Controller
 	Ipsec() *ipsec.Controller
 	Kea() *kea.Controller
 	Monit() *monit.Controller
+	Nginx() *nginx.Controller
+	NodeExporter() *nodeexporter.Controller
+	Nut() *nut.Controller
 	Openvpn() *openvpn.Controller
 	Proxy() *proxy.Controller
 	Quagga() *quagga.Controller
@@ -82,10 +79,13 @@ type Client interface {
 	Routes() *routes.Controller
 	Routing() *routing.Controller
 	Syslog() *syslog.Controller
+	Tailscale() *tailscale.Controller
+	Telegraf() *telegraf.Controller
 	Trafficshaper() *trafficshaper.Controller
 	Trust() *trust.Controller
 	Unbound() *unbound.Controller
 	Wireguard() *wireguard.Controller
+	Zerotier() *zerotier.Controller
 }
 
 type client struct {
@@ -97,6 +97,10 @@ func NewClient(a *api.Client) Client {
 	return &client{a: a}
 }
 
+func (c *client) AcmeClient() *acmeclient.Controller {
+	return &acmeclient.Controller{Api: c.a}
+}
+
 func (c *client) Auth() *auth.Controller {
 	return &auth.Controller{Api: c.a}
 }
@@ -105,12 +109,28 @@ func (c *client) Bind() *bind.Controller {
 	return &bind.Controller{Api: c.a}
 }
 
+func (c *client) Caddy() *caddy.Controller {
+	return &caddy.Controller{Api: c.a}
+}
+
+func (c *client) CaptivePortal() *captiveportal.Controller {
+	return &captiveportal.Controller{Api: c.a}
+}
+
+func (c *client) Chrony() *chrony.Controller {
+	return &chrony.Controller{Api: c.a}
+}
+
 func (c *client) Core() *core.Controller {
 	return &core.Controller{Api: c.a}
 }
 
 func (c *client) Cron() *cron.Controller {
 	return &cron.Controller{Api: c.a}
+}
+
+func (c *client) CrowdSec() *crowdsec.Controller {
+	return &crowdsec.Controller{Api: c.a}
 }
 
 func (c *client) Dhcrelay() *dhcrelay.Controller {
@@ -133,60 +153,16 @@ func (c *client) Firewall() *firewall.Controller {
 	return &firewall.Controller{Api: c.a}
 }
 
-func (c *client) Hasync() *hasync.Controller {
-	return &hasync.Controller{Api: c.a}
-}
-
-func (c *client) Nginx() *nginx.Controller {
-	return &nginx.Controller{Api: c.a}
-}
-
-func (c *client) Telegraf() *telegraf.Controller {
-	return &telegraf.Controller{Api: c.a}
-}
-
-func (c *client) Zerotier() *zerotier.Controller {
-	return &zerotier.Controller{Api: c.a}
-}
-
-func (c *client) Nut() *nut.Controller {
-	return &nut.Controller{Api: c.a}
-}
-
-func (c *client) CrowdSec() *crowdsec.Controller {
-	return &crowdsec.Controller{Api: c.a}
-}
-
 func (c *client) HAProxy() *haproxy.Controller {
 	return &haproxy.Controller{Api: c.a}
 }
 
-func (c *client) AcmeClient() *acmeclient.Controller {
-	return &acmeclient.Controller{Api: c.a}
-}
-
-func (c *client) Caddy() *caddy.Controller {
-	return &caddy.Controller{Api: c.a}
-}
-
-func (c *client) Tailscale() *tailscale.Controller {
-	return &tailscale.Controller{Api: c.a}
-}
-
-func (c *client) Chrony() *chrony.Controller {
-	return &chrony.Controller{Api: c.a}
-}
-
-func (c *client) NodeExporter() *nodeexporter.Controller {
-	return &nodeexporter.Controller{Api: c.a}
+func (c *client) Hasync() *hasync.Controller {
+	return &hasync.Controller{Api: c.a}
 }
 
 func (c *client) Hostdiscovery() *hostdiscovery.Controller {
 	return &hostdiscovery.Controller{Api: c.a}
-}
-
-func (c *client) CaptivePortal() *captiveportal.Controller {
-	return &captiveportal.Controller{Api: c.a}
 }
 
 func (c *client) Ids() *ids.Controller {
@@ -207,6 +183,18 @@ func (c *client) Kea() *kea.Controller {
 
 func (c *client) Monit() *monit.Controller {
 	return &monit.Controller{Api: c.a}
+}
+
+func (c *client) Nginx() *nginx.Controller {
+	return &nginx.Controller{Api: c.a}
+}
+
+func (c *client) NodeExporter() *nodeexporter.Controller {
+	return &nodeexporter.Controller{Api: c.a}
+}
+
+func (c *client) Nut() *nut.Controller {
+	return &nut.Controller{Api: c.a}
 }
 
 func (c *client) Openvpn() *openvpn.Controller {
@@ -237,6 +225,14 @@ func (c *client) Syslog() *syslog.Controller {
 	return &syslog.Controller{Api: c.a}
 }
 
+func (c *client) Tailscale() *tailscale.Controller {
+	return &tailscale.Controller{Api: c.a}
+}
+
+func (c *client) Telegraf() *telegraf.Controller {
+	return &telegraf.Controller{Api: c.a}
+}
+
 func (c *client) Trafficshaper() *trafficshaper.Controller {
 	return &trafficshaper.Controller{Api: c.a}
 }
@@ -251,4 +247,8 @@ func (c *client) Unbound() *unbound.Controller {
 
 func (c *client) Wireguard() *wireguard.Controller {
 	return &wireguard.Controller{Api: c.a}
+}
+
+func (c *client) Zerotier() *zerotier.Controller {
+	return &zerotier.Controller{Api: c.a}
 }

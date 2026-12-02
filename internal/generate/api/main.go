@@ -121,10 +121,7 @@ func genClientInterface() {
 	fmt.Printf("Generating internal/opnsense/%s\n", filename)
 	g := generator.NewGenerator(filename)
 
-	// Get all controller names
-	cNames := schema.GetControllerNames()
-
-	err := g.Render(clientTmpl, cNames)
+	err := g.Render(clientTmpl, schema.GetClientEntries())
 	if err != nil {
 		log.Fatalf("generating file (%s): %s", filename, err)
 	}

@@ -1,5 +1,6 @@
 ---
 name: crowdsec
+clientName: CrowdSec
 reconfigureEndpoint: "/crowdsec/service/reconfigure"
 resources: []
 

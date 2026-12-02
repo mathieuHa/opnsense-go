@@ -5,14 +5,14 @@ package opnsense
 import (
     "github.com/browningluke/opnsense-go/pkg/api"
     {{- range . }}
-    "github.com/browningluke/opnsense-go/pkg/{{ . }}"
+    "github.com/browningluke/opnsense-go/pkg/{{ .Package }}"
     {{- end }}
 )
 
 // Client defines a client interface for the Proxmox Virtual Environment API.
 type Client interface {
     {{- range . }}
-    {{ . | ToTitle }}() *{{ . }}.Controller
+    {{ .Method }}() *{{ .Package }}.Controller
     {{- end }}
 }
 
@@ -26,7 +26,7 @@ func NewClient(a *api.Client) Client {
 }
 
 {{ range . }}
-func (c *client) {{ . | ToTitle }}() *{{ . }}.Controller {
-	return &{{ . }}.Controller{Api: c.a}
+func (c *client) {{ .Method }}() *{{ .Package }}.Controller {
+	return &{{ .Package }}.Controller{Api: c.a}
 }
 {{ end }}

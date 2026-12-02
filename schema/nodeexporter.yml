@@ -1,5 +1,6 @@
 ---
 name: nodeexporter
+clientName: NodeExporter
 reconfigureEndpoint: "/nodeexporter/service/reconfigure"
 resources: []
 
