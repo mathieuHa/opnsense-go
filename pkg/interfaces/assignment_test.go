@@ -138,18 +138,20 @@ func TestAssignment(t *testing.T) {
 		t.Errorf("Updated assignment blockbogons does not match: got %s", updatedAssignment.BlockBogons)
 	}
 
-	updatedAssignment.Type4 = ""
-	updatedAssignment.IPAddr = ""
-	err = controller.UpdateAssignment(ctx, key, updatedAssignment)
+	// An update that leaves the IP fields empty (e.g. a caller that only knows if, descr and lock) must keep the IP configuration
+	err = controller.UpdateAssignment(ctx, key, &Assignment{Device: assignment.Device, Description: "testassignmentrenamed", Lock: "0"})
 	if err != nil {
-		t.Fatalf("Failed to clear assignment IPv4: %v", err)
+		t.Fatalf("Failed to update assignment without IP fields: %v", err)
 	}
 
-	clearedAssignment, err := controller.GetAssignment(ctx, key)
+	renamedAssignment, err := controller.GetAssignment(ctx, key)
 	if err != nil {
-		t.Fatalf("Failed to get cleared assignment: %v", err)
+		t.Fatalf("Failed to get renamed assignment: %v", err)
 	}
-	if clearedAssignment.Type4 != "" || clearedAssignment.IPAddr != "" {
-		t.Errorf("Cleared assignment still has an IPv4 configuration: got %s %s", clearedAssignment.Type4, clearedAssignment.IPAddr)
+	if renamedAssignment.Description != "testassignmentrenamed" {
+		t.Errorf("Renamed assignment description does not match: got %s", renamedAssignment.Description)
+	}
+	if renamedAssignment.Enable != "0" || renamedAssignment.Type4 != "staticv4" || renamedAssignment.IPAddr != "192.0.2.2/32" || renamedAssignment.BlockBogons != "1" {
+		t.Errorf("Update without IP fields changed the IP configuration: got %+v", renamedAssignment)
 	}
 }
