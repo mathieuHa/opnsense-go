@@ -19,6 +19,13 @@ var AssignmentOpts = api.ReqOpts{
 
 // Data structs
 
+// Assignment is an interface assignment (Interfaces > Assignments).
+//
+// Every field is sent on update, empty ones included, and OPNsense saves each posted field: an empty field clears the value on
+// OPNsense. Update with the full struct read from GetAssignment (read, modify, write). A partial struct (e.g. only Device, Description
+// and Lock) fails with "enable: A value is required", or clears the IP configuration when Enable is set.
+//
+// Before OPNsense 26.7.6 the API has no IP configuration fields: they are ignored on write and read back empty.
 type Assignment struct {
 	Device          api.SelectedMap `json:"if"`
 	Description     string          `json:"descr"`

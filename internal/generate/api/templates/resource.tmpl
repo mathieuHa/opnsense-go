@@ -43,7 +43,8 @@ type {{ $key }} struct {
 }
 {{ end }}
 
-type {{ .Resource.Name }} struct {
+{{ range .Resource.DescriptionLines }}// {{ . }}
+{{ end }}type {{ .Resource.Name }} struct {
 {{ range .Resource.Attrs }}
     {{ .Name }} {{ .Type }} `json:"{{ .Key }}
     {{- if not .OmitEmpty -}}
