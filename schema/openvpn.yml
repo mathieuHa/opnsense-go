@@ -198,6 +198,10 @@ resources:
       - name: VerifyX509Name
         type: string
         key: verify-x509-name
+      - name: Verb
+        type: SelectedMap
+        key: verb
+        omitEmpty: true
 
   - name: StaticKey
     filename: static_key

@@ -57,6 +57,16 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: TTL
+        type: string
+        key: ttl
+      - name: TXTData
+        type: string
+        key: txtdata
+      - name: AddPTR
+        type: string
+        key: addptr
+        omitEmpty: true
 
   - name: HostAlias
     filename: host_alias

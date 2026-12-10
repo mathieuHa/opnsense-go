@@ -1,6 +1,6 @@
 # opnsense-go
 
-A Go client library for the OPNsense API. Requires Go 1.23+.
+A Go client library for the OPNsense API. Requires Go 1.26+.
 
 ## Commands
 
@@ -28,7 +28,7 @@ export OPNSENSE_ALLOW_INSECURE="true"
 
 The library has two layers:
 
-- **`pkg/api`** — low-level HTTP client (`api.Client`). Handles authentication, retries, mutex locking, and the raw CRUD/RPC helpers (`api.Add`, `api.Get`, `api.Update`, `api.Delete`, `api.Call`).
+- **`pkg/api`** — low-level HTTP client (`api.Client`). Handles authentication, retries, mutex locking, and the raw CRUD/RPC helpers (`api.Add`, `api.Get`, `api.Update`, `api.Delete`, `api.Call`). IDs and RPC path parameters are escaped into a single path segment and path-changing values (`/`, `\`, `.`, `..`) are rejected: never build endpoint paths by string concatenation outside these helpers.
 - **`pkg/opnsense`** — high-level typed client (`opnsense.Client`). Aggregates all service controllers behind a single interface. `pkg/opnsense/client.go` is fully generated.
 - **`pkg/<service>/`** — one package per OPNsense service (e.g. `unbound`, `firewall`, `ipsec`). Each package contains a generated `controller.go` and one generated file per resource or RPC group.
 
@@ -74,6 +74,13 @@ CI runs the integration suite as parallel shards — one runner + one OPNsense V
   - `reconfigure: "null"` on an endpoint — suppresses the post-mutation reconfigure call for that resource.
 - `rpc` block → non-CRUD calls. Each entry in `rpc_calls` becomes a typed method on the controller.
 - `reconfigureEndpoint` at the top level sets the default for all resources in the controller; individual resources can override it.
+
+### Picking attr types and omitEmpty
+Map each OPNsense model field (`src/opnsense/mvc/app/models/OPNsense/<Module>/*.xml` in opnsense/core) to an attr type:
+- single `OptionField` / `JsonKeyValueStoreField` / `InterfaceField` → `SelectedMap`
+- anything returned as a list (`Multiple`=Y, `AsList`=Y, `CSVListField` and subclasses such as `OriginField`) → `SelectedMapList`; a `string` here makes every Get fail to unmarshal
+- everything else (text, booleans, integers) → `string`
+Generated structs send every field, and an empty string clears the value on OPNsense. A field that is `Required` with a `Default` must be `omitEmpty: true`, so callers that do not set it keep OPNsense's value instead of failing with "A value is required".
 
 ### SelectedMap types
 OPNsense returns enumerated fields as a map of `{key: {selected, value}}` objects. Three custom types handle these transparently:

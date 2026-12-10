@@ -27,6 +27,8 @@ type ReservationV6 struct {
 	Hostname     string              `json:"hostname"`
 	DomainSearch api.SelectedMapList `json:"domain_search"`
 	Description  string              `json:"description"`
+	Prefix       string              `json:"prefix"`
+	HWAddress    string              `json:"hw_address"`
 }
 
 // CRUD operations

@@ -82,6 +82,7 @@ type Instance struct {
 	IfConfigPoolPersist  string              `json:"ifconfig-pool-persist"`
 	HTTPProxy            string              `json:"http-proxy"`
 	VerifyX509Name       string              `json:"verify-x509-name"`
+	Verb                 api.SelectedMap     `json:"verb,omitempty"`
 }
 
 // CRUD operations

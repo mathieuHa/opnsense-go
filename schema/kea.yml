@@ -29,6 +29,7 @@ resources:
       - name: OptionDataAutoCollect
         type: string
         key: option_data_autocollect
+        omitEmpty: true
       - name: OptionData
         type: OptionDataV4
         key: option_data
@@ -77,6 +78,28 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: Interface
+        type: SelectedMap
+        key: interface
+      - name: ServerHostname
+        type: string
+        key: server_hostname
+      - name: BootFileName
+        type: string
+        key: boot_file_name
+      - name: PingCheck
+        type: string
+        key: ping_check
+        omitEmpty: true
+      - name: MatchCode
+        type: SelectedMap
+        key: match_code
+      - name: MatchEncoding
+        type: SelectedMap
+        key: match_encoding
+      - name: MatchData
+        type: string
+        key: match_data
     customTypes: 
       OptionDataV4:
         - name: DomainNameServers
@@ -133,6 +156,18 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: ClientID
+        type: string
+        key: client_id
+      - name: NextServer
+        type: string
+        key: next_server
+      - name: ServerHostname
+        type: string
+        key: server_hostname
+      - name: BootFileName
+        type: string
+        key: boot_file_name
   - name: PeerV4
     filename: peerv4
     monad: peer
@@ -185,6 +220,53 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: ValidLifetime
+        type: string
+        key: valid_lifetime
+      - name: DynamicPrefix
+        type: string
+        key: dynamic_prefix
+        omitEmpty: true
+      - name: OptionDataAutocollect
+        type: string
+        omitEmpty: true
+        key: option_data_autocollect
+      - name: DDNSForwardZone
+        type: string
+        key: ddns_forward_zone
+      - name: DDNSReverseZone
+        type: string
+        key: ddns_reverse_zone
+      - name: DDNSQualifyingSuffix
+        type: string
+        key: ddns_qualifying_suffix
+      - name: DDNSDNSServer
+        type: string
+        key: ddns_dns_server
+      - name: DDNSDNSPort
+        type: string
+        key: ddns_dns_port
+      - name: DDNSDomainKeyName
+        type: string
+        key: ddns_domain_key_name
+      - name: DDNSDomainKeySecret
+        type: string
+        key: ddns_domain_key_secret
+      - name: DDNSDomainKeyAlgorithm
+        type: SelectedMap
+        key: ddns_domain_key_algorithm
+      - name: DDNSOverrideNoUpdate
+        type: string
+        key: ddns_override_no_update
+      - name: DDNSOverrideClientUpdate
+        type: string
+        key: ddns_override_client_update
+      - name: DDNSUpdateOnRenew
+        type: string
+        key: ddns_update_on_renew
+      - name: DDNSConflictResolutionMode
+        type: SelectedMap
+        key: ddns_conflict_resolution_mode
     customTypes:
       OptionDataV6:
         - name: DomainNameServers
@@ -223,6 +305,12 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: Prefix
+        type: string
+        key: prefix
+      - name: HWAddress
+        type: string
+        key: hw_address
   - name: PeerV6
     filename: peerv6
     monad: peer

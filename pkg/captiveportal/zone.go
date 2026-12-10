@@ -38,6 +38,8 @@ type Zone struct {
 	ExtendedPreAuthData      string              `json:"extendedPreAuthData"`
 	Template                 api.SelectedMap     `json:"template"`
 	Description              string              `json:"description"`
+	CorsPolicy               api.SelectedMap     `json:"corsPolicy,omitempty"`
+	CorsOrigins              api.SelectedMapList `json:"corsOrigins"`
 }
 
 // CRUD operations

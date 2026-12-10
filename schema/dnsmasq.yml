@@ -49,6 +49,9 @@ resources:
       - name: Comments
         type: string
         key: comments
+      - name: LeaseTime
+        type: string
+        key: lease_time
 
   - name: Domain
     filename: domain

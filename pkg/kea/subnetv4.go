@@ -37,7 +37,7 @@ type SubnetV4 struct {
 	NextServer                 string              `json:"next_server"`
 	Pools                      string              `json:"pools"`
 	MatchClientId              string              `json:"match-client-id"`
-	OptionDataAutoCollect      string              `json:"option_data_autocollect"`
+	OptionDataAutoCollect      string              `json:"option_data_autocollect,omitempty"`
 	OptionData                 OptionDataV4        `json:"option_data"`
 	ValidLifetime              string              `json:"valid_lifetime"`
 	Allocator                  api.SelectedMap     `json:"allocator"`
@@ -54,6 +54,13 @@ type SubnetV4 struct {
 	DdnsUpdateOnRenew          string              `json:"ddns_update_on_renew"`
 	DdnsConflictResolutionMode api.SelectedMap     `json:"ddns_conflict_resolution_mode"`
 	Description                string              `json:"description"`
+	Interface                  api.SelectedMap     `json:"interface"`
+	ServerHostname             string              `json:"server_hostname"`
+	BootFileName               string              `json:"boot_file_name"`
+	PingCheck                  string              `json:"ping_check,omitempty"`
+	MatchCode                  api.SelectedMap     `json:"match_code"`
+	MatchEncoding              api.SelectedMap     `json:"match_encoding"`
+	MatchData                  string              `json:"match_data"`
 }
 
 // CRUD operations

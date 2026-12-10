@@ -226,6 +226,9 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: ReplayWindow
+        type: string
+        key: replay_window
 
   - name: IPsecVTI
     filename: ipsec_vti

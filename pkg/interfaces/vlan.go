@@ -25,6 +25,7 @@ type Vlan struct {
 	Priority    api.SelectedMap `json:"pcp"`
 	Parent      api.SelectedMap `json:"if"`
 	Device      string          `json:"vlanif"`
+	Proto       api.SelectedMap `json:"proto"`
 }
 
 // CRUD operations

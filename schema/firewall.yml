@@ -30,6 +30,7 @@ resources:
       - name: NoXMLRPCSync
         type: string
         key: nosync
+        omitEmpty: true
       - name: Description
         type: string
         key: description
@@ -162,6 +163,37 @@ resources:
       - name: MatchLocalTag
         type: string
         key: tagged
+      - name: ReceivedOnInvert
+        type: string
+        key: received-on-not
+        omitEmpty: true
+      - name: ReceivedOn
+        type: SelectedMapList
+        key: received-on
+      - name: ICMP6Type
+        type: SelectedMapList
+        key: icmp6type
+      - name: DivertTo
+        type: SelectedMap
+        key: divert-to
+      - name: UDPFirst
+        type: string
+        key: udp-first
+      - name: UDPMultiple
+        type: string
+        key: udp-multiple
+      - name: UDPSingle
+        type: string
+        key: udp-single
+      - name: MaxPacketRateNumber
+        type: string
+        key: max-pkt-rate-number
+      - name: MaxPacketRateSeconds
+        type: string
+        key: max-pkt-rate-seconds
+      - name: TCPFlagsAny
+        type: string
+        key: tcpflags_any
   - name: Group
     filename: group
     monad: group
@@ -246,6 +278,31 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: NoXMLRPCSync
+        type: string
+        omitEmpty: true
+        key: nosync
+      - name: PoolOptions
+        type: SelectedMap
+        key: poolopts
+      - name: PoolOptionsSourceHashKey
+        type: string
+        key: poolopts_sourcehashkey
+      - name: StaticNatPort
+        type: string
+        key: staticnatport
+      - name: Categories
+        type: SelectedMapList
+        key: categories
+      - name: Tag
+        type: string
+        key: tag
+      - name: Tagged
+        type: string
+        key: tagged
+      - name: EndpointIndependent
+        type: string
+        key: endpoint-independent
 
   - name: NatOneToOne
     filename: nat_one_to_one
@@ -344,6 +401,18 @@ resources:
       - name: Description
         type: string
         key: description
+      - name: AuthType
+        type: SelectedMap
+        key: authtype
+      - name: Username
+        type: string
+        key: username
+      - name: Password
+        type: string
+        key: password
+      - name: Expire
+        type: string
+        key: expire
 
   - name: Category
     filename: category

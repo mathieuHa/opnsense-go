@@ -25,14 +25,29 @@ type OptionDataV6 struct {
 }
 
 type SubnetV6 struct {
-	Options     api.SelectedMapList `json:"option"`
-	Subnet      string              `json:"subnet"`
-	Allocator   api.SelectedMap     `json:"allocator"`
-	PDAllocator api.SelectedMap     `json:"pd-allocator"`
-	Pools       string              `json:"pools"`
-	Interface   api.SelectedMap     `json:"interface"`
-	OptionData  OptionDataV6        `json:"option_data"`
-	Description string              `json:"description"`
+	Options                    api.SelectedMapList `json:"option"`
+	Subnet                     string              `json:"subnet"`
+	Allocator                  api.SelectedMap     `json:"allocator"`
+	PDAllocator                api.SelectedMap     `json:"pd-allocator"`
+	Pools                      string              `json:"pools"`
+	Interface                  api.SelectedMap     `json:"interface"`
+	OptionData                 OptionDataV6        `json:"option_data"`
+	Description                string              `json:"description"`
+	ValidLifetime              string              `json:"valid_lifetime"`
+	DynamicPrefix              string              `json:"dynamic_prefix,omitempty"`
+	OptionDataAutocollect      string              `json:"option_data_autocollect,omitempty"`
+	DDNSForwardZone            string              `json:"ddns_forward_zone"`
+	DDNSReverseZone            string              `json:"ddns_reverse_zone"`
+	DDNSQualifyingSuffix       string              `json:"ddns_qualifying_suffix"`
+	DDNSDNSServer              string              `json:"ddns_dns_server"`
+	DDNSDNSPort                string              `json:"ddns_dns_port"`
+	DDNSDomainKeyName          string              `json:"ddns_domain_key_name"`
+	DDNSDomainKeySecret        string              `json:"ddns_domain_key_secret"`
+	DDNSDomainKeyAlgorithm     api.SelectedMap     `json:"ddns_domain_key_algorithm"`
+	DDNSOverrideNoUpdate       string              `json:"ddns_override_no_update"`
+	DDNSOverrideClientUpdate   string              `json:"ddns_override_client_update"`
+	DDNSUpdateOnRenew          string              `json:"ddns_update_on_renew"`
+	DDNSConflictResolutionMode api.SelectedMap     `json:"ddns_conflict_resolution_mode"`
 }
 
 // CRUD operations

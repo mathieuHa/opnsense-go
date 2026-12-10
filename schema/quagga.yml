@@ -92,6 +92,10 @@ resources:
       - name: RouteMapOut
         type: SelectedMap
         key: linkedRoutemapOut
+      - name: Family
+        type: SelectedMapList
+        key: family
+        omitEmpty: true
 
   - name: BGPASPath
     filename: bgp_aspath

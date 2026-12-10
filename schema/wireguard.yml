@@ -51,6 +51,22 @@ resources:
       - name: Peers
         type: SelectedMapList
         key: peers
+      - name: CarpDependOn
+        type: SelectedMap
+        key: carp_depend_on
+      - name: Debug
+        type: string
+        key: debug
+        omitEmpty: true
+      - name: PeerEndpoint
+        type: string
+        key: endpoint
+      - name: PeerDNS
+        type: string
+        key: peer_dns
+      - name: PeerAllowedIPs
+        type: string
+        key: allowed_ips
 
   - name: Client
     filename: client

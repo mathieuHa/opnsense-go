@@ -24,7 +24,7 @@ type Filter struct {
 	SortOrder                string              `json:"sort_order"`
 	Sequence                 string              `json:"sequence"`
 	Categories               api.SelectedMapList `json:"categories"`
-	NoXMLRPCSync             string              `json:"nosync"`
+	NoXMLRPCSync             string              `json:"nosync,omitempty"`
 	Description              string              `json:"description"`
 	InvertInterface          string              `json:"interfacenot"`
 	Interface                api.SelectedMapList `json:"interface"`
@@ -69,6 +69,16 @@ type Filter struct {
 	MatchTOS                 api.SelectedMap     `json:"tos"`
 	SetLocalTag              string              `json:"tag"`
 	MatchLocalTag            string              `json:"tagged"`
+	ReceivedOnInvert         string              `json:"received-on-not,omitempty"`
+	ReceivedOn               api.SelectedMapList `json:"received-on"`
+	ICMP6Type                api.SelectedMapList `json:"icmp6type"`
+	DivertTo                 api.SelectedMap     `json:"divert-to"`
+	UDPFirst                 string              `json:"udp-first"`
+	UDPMultiple              string              `json:"udp-multiple"`
+	UDPSingle                string              `json:"udp-single"`
+	MaxPacketRateNumber      string              `json:"max-pkt-rate-number"`
+	MaxPacketRateSeconds     string              `json:"max-pkt-rate-seconds"`
+	TCPFlagsAny              string              `json:"tcpflags_any"`
 }
 
 // CRUD operations

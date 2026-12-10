@@ -27,6 +27,9 @@ resources:
       - name: Device
         type: string
         key: vlanif
+      - name: Proto
+        type: SelectedMap
+        key: proto
 
   - name: Bridge
     filename: bridge
@@ -215,6 +218,74 @@ resources:
         type: string
         key: identifier
         omitEmpty: true
+      - name: SpoofMAC
+        type: string
+        key: spoofmac
+      - name: Promiscuous
+        type: string
+        key: promisc
+      - name: MTU
+        type: string
+        key: mtu
+      - name: MSS
+        type: string
+        key: mss
+      - name: DHCPHostname
+        type: string
+        key: dhcphostname
+      - name: DHCPRejectFrom
+        type: SelectedMapList
+        key: dhcprejectfrom
+      - name: DHCP6IAPDLen
+        type: SelectedMap
+        key: dhcp6-ia-pd-len
+        omitEmpty: true
+      - name: DHCP6PrefixOnly
+        type: string
+        key: dhcp6prefixonly
+      - name: DHCP6IAPDSendHint
+        type: string
+        key: dhcp6-ia-pd-send-hint
+      - name: Track6PrefixID
+        type: string
+        key: track6-prefix-id
+      - name: Track6IfID
+        type: string
+        key: track6_ifid
+      - name: HWSettingsOverwrite
+        type: string
+        key: hw_settings_overwrite
+      - name: DisableChecksumOffloading
+        type: string
+        key: disablechecksumoffloading
+      - name: DisableSegmentationOffloading
+        type: string
+        key: disablesegmentationoffloading
+      - name: DisableLargeReceiveOffloading
+        type: string
+        key: disablelargereceiveoffloading
+      - name: DisableVLANHWFilter
+        type: SelectedMap
+        key: disablevlanhwfilter
+        omitEmpty: true
+
+  - name: Tap
+    filename: tap
+    monad: tap
+    endpoints:
+      add: "/interfaces/tap_settings/add_item"
+      get: "/interfaces/tap_settings/get_item"
+      update: "/interfaces/tap_settings/set_item"
+      delete: "/interfaces/tap_settings/del_item"
+      reconfigure: "/interfaces/tap_settings/reconfigure"
+    attrs:
+      - name: DeviceID
+        type: string
+        key: deviceId
+        omitEmpty: true
+      - name: Description
+        type: string
+        key: description
 
   - name: Loopback
     filename: loopback

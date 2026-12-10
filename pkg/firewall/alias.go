@@ -32,6 +32,10 @@ type Alias struct {
 	PathExpression string                `json:"path_expression"`
 	Statistics     string                `json:"counters"`
 	Description    string                `json:"description"`
+	AuthType       api.SelectedMap       `json:"authtype"`
+	Username       string                `json:"username"`
+	Password       string                `json:"password"`
+	Expire         string                `json:"expire"`
 }
 
 // CRUD operations

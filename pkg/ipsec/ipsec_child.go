@@ -34,6 +34,7 @@ type IPsecChild struct {
 	RequestID       string              `json:"reqid"`
 	RekeyTime       string              `json:"rekey_time"`
 	Description     string              `json:"description"`
+	ReplayWindow    string              `json:"replay_window"`
 }
 
 // CRUD operations

@@ -20,18 +20,23 @@ var ServerOpts = api.ReqOpts{
 // Data structs
 
 type Server struct {
-	Enabled       string              `json:"enabled"`
-	Name          string              `json:"name"`
-	Instance      string              `json:"instance,omitempty"`
-	PublicKey     string              `json:"pubkey"`
-	PrivateKey    string              `json:"privkey"`
-	Port          string              `json:"port"`
-	MTU           string              `json:"mtu"`
-	DNS           api.SelectedMapList `json:"dns"`
-	TunnelAddress api.SelectedMapList `json:"tunneladdress"`
-	DisableRoutes string              `json:"disableroutes"`
-	Gateway       string              `json:"gateway"`
-	Peers         api.SelectedMapList `json:"peers"`
+	Enabled        string              `json:"enabled"`
+	Name           string              `json:"name"`
+	Instance       string              `json:"instance,omitempty"`
+	PublicKey      string              `json:"pubkey"`
+	PrivateKey     string              `json:"privkey"`
+	Port           string              `json:"port"`
+	MTU            string              `json:"mtu"`
+	DNS            api.SelectedMapList `json:"dns"`
+	TunnelAddress  api.SelectedMapList `json:"tunneladdress"`
+	DisableRoutes  string              `json:"disableroutes"`
+	Gateway        string              `json:"gateway"`
+	Peers          api.SelectedMapList `json:"peers"`
+	CarpDependOn   api.SelectedMap     `json:"carp_depend_on"`
+	Debug          string              `json:"debug,omitempty"`
+	PeerEndpoint   string              `json:"endpoint"`
+	PeerDNS        string              `json:"peer_dns"`
+	PeerAllowedIPs string              `json:"allowed_ips"`
 }
 
 // CRUD operations

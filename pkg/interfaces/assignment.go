@@ -27,20 +27,36 @@ var AssignmentOpts = api.ReqOpts{
 //
 // Before OPNsense 26.7.6 the API has no IP configuration fields: they are ignored on write and read back empty.
 type Assignment struct {
-	Device          api.SelectedMap `json:"if"`
-	Description     string          `json:"descr"`
-	Lock            string          `json:"lock"`
-	Enable          string          `json:"enable"`
-	Type4           api.SelectedMap `json:"type4"`
-	IPAddr          string          `json:"ipaddr"`
-	Gateway         api.SelectedMap `json:"gateway"`
-	Type6           api.SelectedMap `json:"type6"`
-	IPAddrV6        string          `json:"ipaddrv6"`
-	GatewayV6       api.SelectedMap `json:"gatewayv6"`
-	Track6Interface api.SelectedMap `json:"track6-interface"`
-	BlockPriv       string          `json:"blockpriv"`
-	BlockBogons     string          `json:"blockbogons"`
-	Identifier      string          `json:"identifier,omitempty"`
+	Device                        api.SelectedMap     `json:"if"`
+	Description                   string              `json:"descr"`
+	Lock                          string              `json:"lock"`
+	Enable                        string              `json:"enable"`
+	Type4                         api.SelectedMap     `json:"type4"`
+	IPAddr                        string              `json:"ipaddr"`
+	Gateway                       api.SelectedMap     `json:"gateway"`
+	Type6                         api.SelectedMap     `json:"type6"`
+	IPAddrV6                      string              `json:"ipaddrv6"`
+	GatewayV6                     api.SelectedMap     `json:"gatewayv6"`
+	Track6Interface               api.SelectedMap     `json:"track6-interface"`
+	BlockPriv                     string              `json:"blockpriv"`
+	BlockBogons                   string              `json:"blockbogons"`
+	Identifier                    string              `json:"identifier,omitempty"`
+	SpoofMAC                      string              `json:"spoofmac"`
+	Promiscuous                   string              `json:"promisc"`
+	MTU                           string              `json:"mtu"`
+	MSS                           string              `json:"mss"`
+	DHCPHostname                  string              `json:"dhcphostname"`
+	DHCPRejectFrom                api.SelectedMapList `json:"dhcprejectfrom"`
+	DHCP6IAPDLen                  api.SelectedMap     `json:"dhcp6-ia-pd-len,omitempty"`
+	DHCP6PrefixOnly               string              `json:"dhcp6prefixonly"`
+	DHCP6IAPDSendHint             string              `json:"dhcp6-ia-pd-send-hint"`
+	Track6PrefixID                string              `json:"track6-prefix-id"`
+	Track6IfID                    string              `json:"track6_ifid"`
+	HWSettingsOverwrite           string              `json:"hw_settings_overwrite"`
+	DisableChecksumOffloading     string              `json:"disablechecksumoffloading"`
+	DisableSegmentationOffloading string              `json:"disablesegmentationoffloading"`
+	DisableLargeReceiveOffloading string              `json:"disablelargereceiveoffloading"`
+	DisableVLANHWFilter           api.SelectedMap     `json:"disablevlanhwfilter,omitempty"`
 }
 
 // CRUD operations

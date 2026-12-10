@@ -32,6 +32,7 @@ type Host struct {
 	IsIgnored         string              `json:"ignore"`
 	Description       string              `json:"descr"`
 	Comments          string              `json:"comments"`
+	LeaseTime         string              `json:"lease_time"`
 }
 
 // CRUD operations
