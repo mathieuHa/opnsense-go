@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"crypto/tls"
+	"crypto/x509"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -41,6 +42,9 @@ type Options struct {
 	APISecret     string
 	AllowInsecure bool
 
+	// RootCAs, when set, replaces the system roots used to verify the OPNsense certificate.
+	RootCAs *x509.CertPool
+
 	// Retries
 	MaxBackoff int64
 	MinBackoff int64
@@ -65,7 +69,7 @@ func NewClient(options Options) *Client {
 	client.client.HTTPClient.Transport = &http.Transport{
 		Proxy:               http.ProxyFromEnvironment,
 		DialContext:         (&net.Dialer{Timeout: 30 * time.Second, KeepAlive: 30 * time.Second}).DialContext,
-		TLSClientConfig:     &tls.Config{InsecureSkipVerify: options.AllowInsecure},
+		TLSClientConfig:     &tls.Config{InsecureSkipVerify: options.AllowInsecure, RootCAs: options.RootCAs, MinVersion: tls.VersionTLS12},
 		TLSHandshakeTimeout: 15 * time.Second,
 		IdleConnTimeout:     90 * time.Second,
 		ForceAttemptHTTP2:   true,

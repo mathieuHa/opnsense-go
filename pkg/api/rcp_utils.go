@@ -7,6 +7,12 @@ import (
 )
 
 func Call[R any](c *Client, ctx context.Context, rcpOpts RPCOpts, result *R) (*R, error) {
+	for _, param := range rcpOpts.PathParameters {
+		if param == "." || param == ".." {
+			return nil, fmt.Errorf("invalid path parameter %q", param)
+		}
+	}
+
 	// Serialise every RPC against the same global mutex the CRUD helpers use.
 	// Some RPC endpoints mutate config or apply a reconfigure; running them in
 	// parallel with a CRUD set/Delete (which holds this lock for its own

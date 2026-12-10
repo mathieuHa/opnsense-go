@@ -4,9 +4,19 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"github.com/browningluke/opnsense-go/pkg/errs"
+	"net/url"
 	"strings"
+
+	"github.com/browningluke/opnsense-go/pkg/errs"
 )
+
+// itemPath appends id to endpoint as a single escaped path segment, rejecting IDs that could change the path.
+func itemPath(endpoint, id string) (string, error) {
+	if id == "." || id == ".." || strings.ContainsAny(id, "/\\") {
+		return "", fmt.Errorf("invalid resource ID %q", id)
+	}
+	return endpoint + "/" + url.PathEscape(id), nil
+}
 
 func resourceWrap[K any](monad string, resource K) map[string]K {
 	path := strings.Split(monad, ".")
@@ -95,13 +105,20 @@ func Add[K any](c *Client, ctx context.Context, opts ReqOpts, resource *K) (stri
 }
 
 func Update[K any](c *Client, ctx context.Context, opts ReqOpts, resource *K, id string) error {
-	_, err := set(c, ctx, opts, resource, fmt.Sprintf("%s/%s", opts.UpdateEndpoint, id))
+	endpoint, err := itemPath(opts.UpdateEndpoint, id)
+	if err != nil {
+		return err
+	}
+	_, err = set(c, ctx, opts, resource, endpoint)
 	return err
 }
 
 func Get[K any](c *Client, ctx context.Context, opts ReqOpts, resource *K, id string) (*K, error) {
-	// Get resource data
-	reqData, err := get(c, ctx, fmt.Sprintf("%s/%s", opts.GetEndpoint, id))
+	endpoint, err := itemPath(opts.GetEndpoint, id)
+	if err != nil {
+		return nil, err
+	}
+	reqData, err := get(c, ctx, endpoint)
 	if err != nil {
 		return nil, err
 	}
@@ -174,6 +191,11 @@ func GetAll[K any](c *Client, ctx context.Context, opts ReqOpts, resources []K) 
 }
 
 func Delete(c *Client, ctx context.Context, opts ReqOpts, id string) error {
+	endpoint, err := itemPath(opts.DeleteEndpoint, id)
+	if err != nil {
+		return err
+	}
+
 	// Since the OPNsense controller has to be reconfigured after every change, locking the mutex prevents
 	// the API from being written to while it's reconfiguring, which results in data loss.
 	if err := GlobalMutexKV.Lock(clientMutexKey, ctx); err != nil {
@@ -182,7 +204,7 @@ func Delete(c *Client, ctx context.Context, opts ReqOpts, id string) error {
 	defer GlobalMutexKV.Unlock(clientMutexKey, ctx)
 
 	respJson := &deleteResp{}
-	err := c.doRequest(ctx, "POST", fmt.Sprintf("%s/%s", opts.DeleteEndpoint, id), nil, respJson)
+	err = c.doRequest(ctx, "POST", endpoint, nil, respJson)
 	if err != nil {
 		return err
 	}

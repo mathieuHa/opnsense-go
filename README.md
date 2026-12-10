@@ -8,7 +8,7 @@ A Go client library for the OPNsense API.
 go get github.com/browningluke/opnsense-go
 ```
 
-Requires Go 1.23 or later.
+Requires Go 1.26 or later.
 
 ## Usage
 
@@ -28,11 +28,13 @@ apiClient := api.NewClient(api.Options{
     Uri:           "https://<opnsense-host>",
     APIKey:        "<api-key>",
     APISecret:     "<api-secret>",
-    AllowInsecure: true, // set to true when the firewall uses a self-signed certificate
+    RootCAs:       caPool, // *x509.CertPool holding the CA that signed the firewall certificate
 })
 
 client := opnsense.NewClient(apiClient)
 ```
+
+For a self-signed certificate, prefer `RootCAs` with that certificate over `AllowInsecure: true`, which disables certificate verification.
 
 `api.Options` also accepts retry tuning fields:
 
@@ -42,6 +44,8 @@ client := opnsense.NewClient(apiClient)
 | `MinBackoff` | 1s | Minimum wait between retries |
 | `MaxBackoff` | 30s | Maximum wait between retries |
 | `Logger` | stdlib default | Custom `*log.Logger` for request/response logging |
+
+Resource IDs passed to `Get*`, `Update*` and `Delete*` are sent as one escaped path segment; IDs containing `/` or `\`, or equal to `.` or `..`, are rejected before any request is made.
 
 ### CRUD resources
 
